@@ -21,6 +21,9 @@ jobs:
           # Python 3.12 ist Pflicht: MediaPipe deklariert nur 3.9-3.12.
           python-version: "3.12"
           cache: pip
+      # tests/test_p0_gate.py streckt ein Testvideo mit ffmpeg; auf dem Runner fehlt es
+      - name: ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
       - name: Install
         run: pip install -e ".[dev]" ruff
       - name: Lint

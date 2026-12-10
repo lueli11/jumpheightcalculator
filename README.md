@@ -1,6 +1,26 @@
-# jumpheightcalculator
+# JumpLab
 
 Misst Flugzeit, Absprunggeschwindigkeit und Sprunghöhe aus einem Handyvideo.
+Live: [jumplab.jonasleuenberger.com](https://jumplab.jonasleuenberger.com)
+
+> **In English:** JumpLab measures jump height from a slow-motion phone video. It tracks the body with
+> MediaPipe, fits a parabola to the hip during flight and derives the scale from gravity itself, so no
+> reference object and no fixed camera distance are needed. If a video cannot be measured reliably, it
+> says why instead of showing a number.
+
+![Ergebnis einer Analyse: Skelett, Kontaktsignal und Sprunghöhe](docs/ergebnis.png)
+
+## Wie es funktioniert
+
+1. **Pose:** MediaPipe findet in jedem Frame Hüfte, Knie, Knöchel und Fuss.
+2. **Absprung und Landung:** Aus dem Kontaktsignal am Boden folgen die beiden Frames und damit die Flugzeit.
+3. **Flugbahn:** Durch die Hüfte im Flug wird eine Parabel gelegt.
+4. **Massstab:** In der Luft wirkt nur die Schwerkraft. Aus der Krümmung der Parabel in Pixeln und
+   g = 9.81 m/s² folgt, wie viele Pixel ein Meter sind.
+5. **Kontrolle:** Vier Höhenschätzer und mehrere Plausibilitätsgrenzen. Passt etwas nicht, gibt es
+   keine Zahl, sondern den Grund.
+
+Stack: Python, MediaPipe, OpenCV, SciPy, FastAPI, arq/Redis, Next.js.
 
 ## Deployen
 
@@ -148,3 +168,7 @@ Grund.
 Lint und die schnellen Tests laufen auch in GitHub Actions
 (`.github/workflows/ci.yml`) bei jedem Push und Pull Request - dort zusätzlich
 mit Web-Typcheck und -Build.
+
+## Lizenz
+
+Apache-2.0, siehe [LICENSE](LICENSE).

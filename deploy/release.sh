@@ -6,7 +6,7 @@
 #   TROCKEN=1 bash deploy/release.sh <tag>  baut nur, ändert nichts im Cluster
 #
 # Rückweg (Deployments behalten 3 Revisionen):
-#   ssh root@10.11.5.43 'KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl -n jumplab rollout undo deploy/api deploy/web'
+#   ssh root@<node> 'KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl -n jumplab rollout undo deploy/api deploy/web'
 #
 # Bewusst kein GitHub-Actions-Deploy: Das Repo ist öffentlich, und ein Self-hosted Runner an einem
 # öffentlichen Repo führt über Fork-PRs fremden Code auf der Build-VM aus.
@@ -17,11 +17,14 @@ TAG=${1:?Aufruf: bash deploy/release.sh <tag>}
 PUBLIC_URL=${PUBLIC_URL:-https://jumplab.jonasleuenberger.com}
 NS=jumplab
 REPO=$(cd "$(dirname "$0")/.." && pwd)
-BUILD=${BUILD:-ubuntu@10.11.5.148}
+# eigene Adressen stehen nicht im öffentlichen Repo: BUILD=ubuntu@<build-vm>, NODES="<ip> <ip> <ip>"
+CONF=${CONF:-$HOME/.config/fleet/secrets/jumplab-release.env}
+[ ! -f "$CONF" ] || . "$CONF"
+: "${BUILD:?BUILD fehlt, setzen oder in $CONF eintragen}"
 
 NODE=${NODE:-}
 if [ -z "$NODE" ]; then
-  for ip in 10.11.5.43 10.11.5.45 10.11.5.41; do
+  for ip in ${NODES:?NODES fehlt, setzen oder in $CONF eintragen}; do
     ssh -o BatchMode=yes -o ConnectTimeout=5 root@$ip true 2>/dev/null && { NODE=$ip; break; }
   done
 fi
