@@ -524,7 +524,7 @@ zu springt oder Anlauf nimmt, bekommt keine Messung.
 - **Sprünge mit Anlauf** werden erkannt und abgelehnt, aber nicht gemessen. Dafür
   müsste der Messstreifen dem Absprungfuss folgen — ein Versuch dazu ist
   gescheitert, siehe oben.
-- **Der direkte Host-Port `10.11.5.134:3050`** war zeitweise geschlossen, obwohl
+- **Der direkte Host-Port 3050 des Servers** war zeitweise geschlossen, obwohl
   Compose ihn veröffentlicht. Über die Domain funktioniert alles.
 - **`pose_landmarker_heavy.task`** liegt nicht im Repo (30 MB). Die
   Fehlermeldung in `pose.py` nennt die Download-URL.
